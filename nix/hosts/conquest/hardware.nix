@@ -35,6 +35,7 @@ in
   boot.supportedFilesystems = [ "zfs" ];
 
   boot.zfs.devNodes = "/dev/disk/by-id";
+  boot.zfs.forceImportRoot = false;
 
   boot.loader.systemd-boot = {
     enable = true;

@@ -85,6 +85,7 @@ let
 
     {
       plugin = delimitMate;
+      type = "viml";
       config = ''
         let delimitMate_expand_cr=2
         let delimitMate_expand_space=1
@@ -105,7 +106,6 @@ let
 
     (import ./tree-sitter.nix {
       inherit personal lists;
-      tree-sitter-jinja2 = pkgs.mypkgs.tree-sitter-jinja2;
       nvim-treesitter = pkgs.vimPlugins.nvim-treesitter;
     })
 
@@ -186,6 +186,7 @@ let
 
     {
       plugin = base16-nvim;
+      type = "viml";
       config = ''
         " colorscheme settings
         set termguicolors
@@ -316,7 +317,7 @@ let
       "${config.xdg.configHome}/nvim/lua/generic_lsp.lua".source = ./generic_lsp.lua;
       "${config.xdg.configHome}/nvim/after/ftplugin/nix.vim".text =
         ''
-          nnoremap <silent> <leader>tt :silent !${pkgs.nixfmt-rfc-style}/bin/nixfmt %<CR>
+          nnoremap <silent> <leader>tt :silent !${pkgs.nixfmt}/bin/nixfmt %<CR>
         ''
         + twoSpaceIndentConfig;
     }
@@ -351,7 +352,9 @@ in
     vimAlias = true;
     vimdiffAlias = true;
     extraConfig = builtins.readFile ./base.vim;
-    extraLuaConfig = ''
+    withRuby = false;
+    withPython3 = false;
+    initLua = ''
 
       vim.o.list = true
 

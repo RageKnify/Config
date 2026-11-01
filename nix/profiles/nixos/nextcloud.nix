@@ -19,7 +19,7 @@ in
   services = {
     nextcloud = {
       enable = true;
-      package = pkgs.nextcloud32; # Need to manually increment with every update
+      package = pkgs.nextcloud35; # Need to manually increment with every update
       hostName = "cloud.jborges.eu";
 
       https = true;
@@ -32,13 +32,13 @@ in
       extraApps = with config.services.nextcloud.package.packages.apps; {
         inherit calendar contacts notes tasks;
         cookbook = pkgs.fetchNextcloudApp rec {
-          url = "https://github.com/christianlupus-nextcloud/cookbook-releases/releases/download/v0.11.3/cookbook-0.11.3.tar.gz";
-          sha256 = "sha256-EWLBypv588IkO1wx0vFv26NSk5GKx1pqSWTlAcW2mwE=";
+          url = "https://github.com/christianlupus-nextcloud/cookbook-releases/releases/download/v0.11.10/cookbook-0.11.10.tar.gz";
+          sha256 = "sha256-yP318/DIThYbpaz+dXOTHgo1UCbEbNGti4h1OfyEqa4=";
           license = "agpl3Only";
         };
         cospend = pkgs.fetchNextcloudApp {
-          url = "https://github.com/julien-nc/cospend-nc/releases/download/v3.0.11/cospend-3.0.11.tar.gz";
-          sha256 = "sha256-rfbmlxiZ0sQxidFZ68/icFzHmLoYxLAmH20Nejj1Hv8=";
+          url = "https://github.com/julien-nc/cospend-nc/releases/download/v4.6.1/cospend-4.6.1.tar.gz";
+          sha256 = "sha256-PieDYmP8MNPcT8SIRTr9Xm6698bkdv0T0bb9eoHZxv8=";
           license = "agpl3Only";
         };
       };

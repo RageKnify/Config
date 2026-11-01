@@ -2,7 +2,6 @@
   personal,
   nvim-treesitter,
   lists,
-  tree-sitter-jinja2,
 }:
 let
   grammars =
@@ -20,7 +19,6 @@ let
       tree-sitter-cpp
       tree-sitter-java
       tree-sitter-javascript
-      tree-sitter-jinja2
       tree-sitter-latex
       tree-sitter-lua
       tree-sitter-ocaml
@@ -50,19 +48,19 @@ in
   #  ]]
   #  )
   config = ''
+    -- without treesitter parser
+    vim.wo.foldmethod="syntax"
+
     -- enable highlighting
-    require'nvim-treesitter.configs'.setup { highlight = { enable = true } }
+    require'nvim-treesitter'.setup()
 
     local function define_fdm()
-      if (require "nvim-treesitter.parsers".has_parser()) then
-        -- with treesitter parser
-        vim.wo.foldexpr="nvim_treesitter#foldexpr()"
-        vim.wo.foldmethod="expr"
-      else
-        -- without treesitter parser
-        vim.wo.foldmethod="syntax"
-      end
+      -- with treesitter parser
+      vim.wo.foldexpr="v:lua.vim.treesitter.foldexpr()"
+      vim.wo.foldmethod="expr"
     end
-    vim.api.nvim_create_autocmd({ "FileType" }, { callback = define_fdm })
+    vim.api.nvim_create_autocmd({ "FileType" }, {
+      pattern = { 'bash', 'c', 'comment', 'cpp', 'html', 'java', 'javascript', 'latex', 'lua', 'markdown', 'nix', 'ocaml', 'ocaml-interface', 'python', 'rust', 'scheme', 'toml', 'typescript', 'typst', 'vim', 'yaml' },
+      callback = define_fdm })
   '';
 }

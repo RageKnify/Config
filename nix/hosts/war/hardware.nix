@@ -52,6 +52,7 @@
   fileSystems."/var" = {
     device = "rpool/nixos/var";
     fsType = "zfs";
+    neededForBoot = true;
     options = [
       "zfsutil"
       "X-mount.mkdir"
@@ -61,6 +62,7 @@
   fileSystems."/var/lib" = {
     device = "rpool/nixos/var/lib";
     fsType = "zfs";
+    neededForBoot = true;
     options = [
       "zfsutil"
       "X-mount.mkdir"

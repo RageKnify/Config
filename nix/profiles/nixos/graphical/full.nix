@@ -18,7 +18,11 @@ in
 {
   imports = with profiles.nixos.graphical; [ firefox ];
 
-  programs.niri.enable = true;
+  programs.niri = {
+    enable = true;
+
+    package = pkgs.niri;
+  };
 
   services.xserver = {
     enable = true;
@@ -29,7 +33,29 @@ in
   };
 
   services.displayManager = {
-    gdm.enable = true;
+    gdm = {
+      enable = true;
+    };
+    sessionPackages = [
+      ((pkgs.writeTextFile {
+        name = "fixed-niri-gdm-session";
+        destination = "/share/wayland-sessions/fixed-niri.desktop";
+        text = ''
+          [Desktop Entry]
+          Name=Fixed Niri
+          Comment=A scrollable-tiling Wayland compositor
+          Exec=${config.programs.niri.package}/bin/niri-session
+          Type=Application
+          DesktopNames=niri
+          X-GDM-SessionRegisters=true
+        '';
+      }).overrideAttrs(old: {
+        passthru = (old.passthru or { }) // {
+          providedSessions = [ "fixed-niri" ];
+        };
+      }))
+    ];
+    defaultSession = "fixed-niri";
   };
 
   services.redshift = {
@@ -89,7 +115,7 @@ in
     vlc
     xcape
     xclip
-    xorg.xkbcomp
+    xkbcomp
     zathura
   ];
 

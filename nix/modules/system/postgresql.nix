@@ -28,9 +28,36 @@ in
   config = mkIf (cfg.ensureDatabases != [ ]) {
     services.postgresql = {
       enable = true;
-      # need https://github.com/NixOS/nixpkgs/pull/438371 to be backported to 25.05
-      package = pkgs.postgresql_17;
+      package = pkgs.postgresql_18;
     };
+
+      environment.systemPackages = [
+    (
+      let
+        newPostgres = pkgs.postgresql_18;
+        cfg = config.services.postgresql;
+      in
+      pkgs.writeScriptBin "upgrade-pg-cluster" ''
+        set -eux
+        # XXX it's perhaps advisable to stop all services that depend on postgresql
+        systemctl stop postgresql
+
+        export NEWDATA="/var/lib/postgresql/${newPostgres.psqlSchema}"
+        export NEWBIN="${newPostgres}/bin"
+
+        export OLDDATA="${cfg.dataDir}"
+        export OLDBIN="${cfg.finalPackage}/bin"
+
+        install -d -m 0700 -o postgres -g postgres "$NEWDATA"
+        cd "$NEWDATA"
+        sudo -u postgres "$NEWBIN/initdb" -D "$NEWDATA" ${lib.escapeShellArgs cfg.initdbArgs}
+
+        sudo -u postgres "$NEWBIN/pg_upgrade" \
+          --old-datadir "$OLDDATA" --new-datadir "$NEWDATA" \
+          --old-bindir "$OLDBIN" --new-bindir "$NEWBIN" \
+          "$@"
+      ''
+    )];
 
     # Create dumps of all databases
     services.postgresqlBackup = {

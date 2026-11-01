@@ -44,20 +44,16 @@
 
           hostKeys = [ /persist/initrd/ssh_host_ed25519_key ];
 
-          authorizedKeys = sshKeys;
+          authorizedKeys = map (k: ''command="systemd-tty-ask-password-agent",restrict ${k}'') sshKeys;
         };
+      };
 
-        postCommands = ''
-          cat <<EOF > /root/.profile
-          if pgrep -x "zfs" > /dev/null
-          then
-            zfs load-key -a
-            killall zfs
-          else
-            echo "zfs not running -- maybe the pool is taking some time to load for some unforseen reason."
-          fi
-          EOF
-        '';
+      systemd.network = {
+        networks."10-ens3" = {
+          matchConfig.Name = "ens3";
+          address = [ "185.162.250.236/22" ];
+          routes = [ { Gateway = "185.162.248.1"; } ];
+        };
       };
     };
   };
@@ -67,6 +63,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.zfs.devNodes = "/dev/disk/by-path";
+  boot.zfs.forceImportRoot = false;
 
   fileSystems."/" = {
     device = "none";

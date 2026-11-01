@@ -84,6 +84,7 @@
   boot.supportedFilesystems = [ "zfs" ];
   boot.kernelParams = [ "nohibernate" ];
   boot.zfs.devNodes = "/dev";
+  boot.zfs.forceImportRoot = false;
 
   services.openssh = {
     hostKeys = [
@@ -254,7 +255,6 @@
       ssh
       rofi
       sxhkd
-      fusuma
     ];
     modules = {
       xdg.enable = true;

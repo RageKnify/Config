@@ -26,7 +26,7 @@
 
     localDnsResolver = false;
 
-    loginAccounts = {
+    accounts = {
       "me@jborges.eu" = {
         hashedPasswordFile = config.age.secrets.mailJoaoHashedPassword.path;
 
@@ -49,29 +49,29 @@
     mailboxes = {
       Archive = {
         auto = "subscribe";
-        specialUse = "Archive";
+        special_use = "\\Archive";
       };
       Drafts = {
         auto = "subscribe";
-        specialUse = "Drafts";
+        special_use = "\\Drafts";
       };
       Sent = {
         auto = "subscribe";
-        specialUse = "Sent";
+        special_use = "\\Sent";
       };
       Junk = {
         auto = "subscribe";
-        specialUse = "Junk";
+        special_use = "\\Junk";
       };
       Trash = {
         auto = "no";
-        specialUse = "Trash";
+        special_use = "\\Trash";
       };
     };
 
-    certificateScheme = "acme";
+    x509.useACMEHost = "mail.jborges.eu";
 
-    stateVersion = 3;
+    stateVersion = 5;
   };
 
   # we want to use msmtp instead
@@ -80,7 +80,7 @@
   security.acme.certs."mail.jborges.eu" = {
     dnsProvider = "cloudflare";
     dnsPropagationCheck = true;
-    credentialsFile = config.age.secrets.cloudflare.path;
+    environmentFile = config.age.secrets.cloudflare.path;
   };
 
   environment.persistence."/persist".directories = [

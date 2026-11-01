@@ -22,14 +22,14 @@ let
     final: prev:
     let
       args = {
-        system = final.system;
+        system = final.stdenv.hostPlatform.system;
         config.allowUnfree = true;
       };
     in
     {
       unstable = import inputs.nixpkgs-unstable args;
       latest = import inputs.nixpkgs-latest args;
-      mypkgs = inputs.self.outputs.packages.${final.system};
+      mypkgs = inputs.self.outputs.packages.${final.stdenv.hostPlatform.system};
     };
 
   secretsDir = ./secrets;
@@ -42,7 +42,6 @@ let
 
   overlays = [
     inputs.agenix.overlays.default
-    inputs.niri.overlays.niri
     pkg-sets
   ] ++ attrValues myOverlays;
 

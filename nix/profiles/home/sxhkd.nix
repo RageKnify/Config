@@ -18,7 +18,6 @@ let
   inherit (lib) mkEnableOption mkIf attrsets;
   inherit (attrsets) optionalAttrs;
   laptop = osConfig.modules.laptop;
-  light = osConfig.programs.light;
   colors = myLib.colors;
   sxhkdMod = "mod4";
 in
@@ -58,13 +57,6 @@ in
 
         # mic toggle
         "XF86AudioMicMute" = "pactl set-source-mute 0 toggle";
-      }
-      // optionalAttrs light.enable {
-        # brightness up
-        "XF86MonBrightnessUp" = "light -A 10";
-
-        # brightness down
-        "XF86MonBrightnessDown" = "light -U 10";
       };
   };
   services.flameshot = {

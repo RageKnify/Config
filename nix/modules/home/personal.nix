@@ -36,7 +36,7 @@ lib.attrsets.optionalAttrs personal.enable {
     typst
     typstyle
     # nixfmt
-    nixfmt-rfc-style
+    nixfmt
     # node
     nodejs_24
     typescript-language-server

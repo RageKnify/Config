@@ -19,7 +19,7 @@
     extraDomainNames = [ "*.jborges.eu" ];
     dnsProvider = "cloudflare";
     dnsPropagationCheck = true;
-    credentialsFile = config.age.secrets.cloudflare.path;
+    environmentFile = config.age.secrets.cloudflare.path;
   };
 
   # Use services.nginx.virtualHosts."example.bible.jborges.eu".useACMEHost = "bible.jborges.eu";
@@ -29,7 +29,7 @@
     extraDomainNames = [ "*.bible.jborges.eu" ];
     dnsProvider = "cloudflare";
     dnsPropagationCheck = true;
-    credentialsFile = config.age.secrets.cloudflare.path;
+    environmentFile = config.age.secrets.cloudflare.path;
   };
 
   users.users.nginx.extraGroups = [ "acme" ];

@@ -66,8 +66,6 @@ in
       touchpad.naturalScrolling = true;
     };
 
-    programs.light.enable = true;
-
     programs.nm-applet.enable = true;
   };
 }

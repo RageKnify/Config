@@ -97,7 +97,6 @@
       ssh
       rofi
       sxhkd
-      fusuma
     ];
 
     modules = {

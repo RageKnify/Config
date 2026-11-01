@@ -20,7 +20,7 @@
     dnsProvider = "ovh";
     webroot = null; # something was setting this, conflicting with dnsProvider
     dnsPropagationCheck = true;
-    credentialsFile = config.age.secrets.ovh.path;
+    environmentFile = config.age.secrets.ovh.path;
   };
 
   users.users.nginx.extraGroups = [ "acme" ];

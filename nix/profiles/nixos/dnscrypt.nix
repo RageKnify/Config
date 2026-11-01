@@ -12,13 +12,17 @@
   };
   services.resolved = {
     enable = true;
-    domains = [ "~." ];
-    fallbackDns = [
-      "1.1.1.1#cloudflare-dns.com"
-      "1.0.0.1#cloudflare-dns.com"
-      "2606:4700:4700::1113#cloudflare-dns.com"
-      "2606:4700:4700::1003#cloudflare-dns.com"
-    ];
+    settings = {
+      Resolve = {
+        Domains = [ "~." ];
+        FallbackDNS = [
+          "1.1.1.1#cloudflare-dns.com"
+          "1.0.0.1#cloudflare-dns.com"
+          "2606:4700:4700::1113#cloudflare-dns.com"
+          "2606:4700:4700::1003#cloudflare-dns.com"
+        ];
+      };
+    };
   };
   services.dnscrypt-proxy = {
     enable = true;

@@ -66,13 +66,13 @@
   # Essential packages.
   environment.systemPackages = with pkgs; [
     cached-nix-shell
-    dogdns
+    doggo # dogdns replacement
     fd
     file
     fzf
     htop
     man-pages
-    neofetch
+    hyfetch # neofetch replacement
     neovim
     procps
     ripgrep

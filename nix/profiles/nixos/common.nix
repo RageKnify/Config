@@ -43,9 +43,7 @@
   # Every host shares the same time zone.
   time.timeZone = "Europe/Lisbon";
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=500M
-  '';
+  services.journald.settings.Journal.SystemMaxUse = "500M";
 
   users = {
     users.jp = {

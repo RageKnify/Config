@@ -19,7 +19,6 @@
     extraDomainNames = [ "*.jplborges.pt" ];
     dnsProvider = "ovh";
     webroot = null; # something was setting this, conflicting with dnsProvider
-    dnsPropagationCheck = true;
     environmentFile = config.age.secrets.ovh.path;
   };
 

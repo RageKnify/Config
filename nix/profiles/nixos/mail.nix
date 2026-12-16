@@ -24,8 +24,6 @@
 
     enableManageSieve = true;
 
-    localDnsResolver = false;
-
     accounts = {
       "me@jborges.eu" = {
         hashedPasswordFile = config.age.secrets.mailJoaoHashedPassword.path;
@@ -79,7 +77,6 @@
 
   security.acme.certs."mail.jborges.eu" = {
     dnsProvider = "cloudflare";
-    dnsPropagationCheck = true;
     environmentFile = config.age.secrets.cloudflare.path;
   };
 

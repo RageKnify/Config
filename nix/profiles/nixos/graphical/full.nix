@@ -100,7 +100,6 @@ in
   environment.systemPackages = with pkgs; [
     arandr
     (discord.override {
-      nss = nss_latest; # hyperlinks can't open in Firefox without this
       withOpenASAR = true; # it's supposed to be better
     })
     kdePackages.dolphin

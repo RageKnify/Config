@@ -16,8 +16,8 @@
   programs.rofi = {
     enable = true;
     plugins = with pkgs; [ pkgs.rofi-calc ];
-    font = "JetBrainsMono Nerd Font Bold 14";
-    extraConfig = {
+    settings = {
+      font = "JetBrainsMono Nerd Font Bold 14";
       show-icons = true;
       icon-theme = "Papirus";
       display-drun = "";

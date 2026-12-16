@@ -9,18 +9,17 @@
   description = "Nix configuration for PCs and servers.";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-latest.url = "github:nixos/nixpkgs/master";
     flake-utils.url = "github:numtide/flake-utils";
-    # impermanence.url = "github:nix-community/impermanence/master";
     impermanence = {
       url = "github:nix-community/impermanence/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       inputs.home-manager.follows = "home";
     };
     home = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -33,7 +32,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     simple-nixos-mailserver = {
-      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+      url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     disko = {
@@ -41,7 +40,7 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     niri = {
-      url = "github:epireyn/niri-flake/bad8bd7e18002069e744582b029107d570e82c36";
+      url = "github:epireyn/niri-flake/263f1036d7e291dd34d8d0311a67fb22c12c07f1";
       inputs.nixpkgs-stable.follows = "nixpkgs";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };

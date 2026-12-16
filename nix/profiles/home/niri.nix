@@ -54,10 +54,6 @@ in
         ];
       };
 
-      gestures = {
-        hot-corners.enable = false;
-      };
-
       input = {
         keyboard = {
           repeat-delay = 300;

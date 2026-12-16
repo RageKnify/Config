@@ -19,8 +19,8 @@
       name = "Papirus-Dark";
     };
     theme = {
-      package = pkgs.solarc-gtk-theme;
-      name = "SolArc";
+      package = pkgs.fluent-gtk-theme;
+      name = "Fluent";
     };
   };
 }

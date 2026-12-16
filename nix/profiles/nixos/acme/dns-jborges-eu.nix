@@ -18,7 +18,6 @@
     domain = "jborges.eu";
     extraDomainNames = [ "*.jborges.eu" ];
     dnsProvider = "cloudflare";
-    dnsPropagationCheck = true;
     environmentFile = config.age.secrets.cloudflare.path;
   };
 
@@ -28,7 +27,6 @@
     domain = "bible.jborges.eu";
     extraDomainNames = [ "*.bible.jborges.eu" ];
     dnsProvider = "cloudflare";
-    dnsPropagationCheck = true;
     environmentFile = config.age.secrets.cloudflare.path;
   };
 

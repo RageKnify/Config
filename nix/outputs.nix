@@ -91,7 +91,7 @@ let
               inputs.impermanence.nixosModules.impermanence
               inputs.agenix.nixosModules.age
               inputs.lanzaboote.nixosModules.lanzaboote
-              inputs.simple-nixos-mailserver.nixosModule
+              inputs.simple-nixos-mailserver.nixosModules.default
               inputs.niri.nixosModules.niri
               inputs.disko.nixosModules.disko
             ]

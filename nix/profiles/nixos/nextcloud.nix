@@ -45,9 +45,6 @@ in
 
       config = {
         dbtype = "pgsql";
-
-        adminuser = "admin";
-        adminpassFile = config.age.secrets.nextcloud-admin-pass.path;
       };
 
       settings = {

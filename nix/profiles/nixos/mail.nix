@@ -22,7 +22,9 @@
       "jplborges.pt"
     ];
 
-    enableManageSieve = true;
+    listeners.manageSieve = {
+      enable = true;
+    };
 
     accounts = {
       "me@jborges.eu" = {

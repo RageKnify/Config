@@ -30,6 +30,8 @@ lib.attrsets.optionalAttrs personal.enable {
     gnumake
     # Python
     my_python
+    # Oh my Pi
+    omp
     # Scheme
     chez
     # typst

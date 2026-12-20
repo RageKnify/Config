@@ -58,9 +58,10 @@ in
       -- with treesitter parser
       vim.wo.foldexpr="v:lua.vim.treesitter.foldexpr()"
       vim.wo.foldmethod="expr"
+      vim.treesitter.start()
     end
     vim.api.nvim_create_autocmd({ "FileType" }, {
-      pattern = { 'bash', 'c', 'comment', 'cpp', 'html', 'java', 'javascript', 'latex', 'lua', 'markdown', 'nix', 'ocaml', 'ocaml-interface', 'python', 'rust', 'scheme', 'toml', 'typescript', 'typst', 'vim', 'yaml' },
+      pattern = { 'bash', 'c', 'comment', 'cpp', 'html', 'java', 'javascript', 'latex', 'lua', 'markdown', 'nix', 'ocaml', 'ocaml-interface', 'python', 'rust', 'scheme', 'sh', 'toml', 'typescript', 'typst', 'vim', 'yaml' },
       callback = define_fdm })
   '';
 }

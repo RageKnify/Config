@@ -28,13 +28,13 @@ in
   config = mkIf (cfg.ensureDatabases != [ ]) {
     services.postgresql = {
       enable = true;
-      package = pkgs.postgresql_18;
+      package = pkgs.postgresql_19;
     };
 
       environment.systemPackages = [
     (
       let
-        newPostgres = pkgs.postgresql_18;
+        newPostgres = pkgs.postgresql_19;
         cfg = config.services.postgresql;
       in
       pkgs.writeScriptBin "upgrade-pg-cluster" ''

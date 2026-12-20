@@ -91,22 +91,17 @@
       dunst
       fish
       neovim
+      niri
+      waybar
       tmux
       kitty
       gtk
       ssh
       rofi
-      sxhkd
     ];
 
     modules = {
       xdg.enable = true;
-      graphical = {
-        i3.enable = true;
-        polybar = {
-          enable = true;
-        };
-      };
       git = {
         enable = true;
         includes = [

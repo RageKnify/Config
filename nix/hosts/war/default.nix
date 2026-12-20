@@ -262,11 +262,6 @@
     ];
     modules = {
       xdg.enable = true;
-      graphical = {
-        polybar = {
-          enable = true;
-        };
-      };
       git = {
         enable = true;
         includes = [
